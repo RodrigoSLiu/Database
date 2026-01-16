@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <title>Eventos</title>
+  <body style="padding: 20px">
+    <div>
+      {% if cursor %}
+      <table border="2px">
+        <caption style="padding-top: 15px">
+          Eventos
+        </caption>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Units</th>
+          </tr>
+        </thead>
+        {% for evento in cursor %}
+        <tr>
+          <td>{{ evento[0] }}</td>
+          <td>{{ evento[1] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>Erro: não foi possível obter dados da base de dados!</p>
+      {% endif %}
+    </div>
+  </body>
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</html>

@@ -1,0 +1,16 @@
+<html>
+  <body style="padding: 20px">
+    <div>
+      <h1>Nome do evento a listar</h1>
+      <form action="list/execute" method="post">
+        <label>Nome</label>
+        <input name="evento" list="ivm" required="required" />
+        <datalist id="ivm">
+          {% for ivm in ivm %}
+          <option value="{{ ivm[0],ivm[1] }}">{% endfor %}</option>
+        </datalist>
+        <input type="submit" value="Listar" />
+      </form>
+    </div>
+  </body>
+</html>

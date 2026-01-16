@@ -1,0 +1,38 @@
+<html>
+  <script>
+    function showBox() {
+      var checkBox = document.getElementById("checkbox");
+      var simples_cat = document.getElementById("simples");
+      var super_cat = document.getElementById("super");
+
+      if (checkBox.checked == true) {
+        super_cat.style.display = "block";
+        simples_cat.style.display = "none";
+      } else {
+        super_cat.style.display = "none";
+        simples_cat.style.display = "block";
+      }
+    }
+  </script>
+  <body style="padding: 20px">
+    <div>
+      <h1>Nome da categoria a apagar</h1>
+      <form action="delete/execute" method="post">
+        <label>Nome</label>
+        <input name="simples" id="simples" list="categorias_simples" style="display: show" />
+        <datalist id="categorias_simples">
+          {% for categoria in simples %}
+          <option value="{{ categoria[0] }}">{% endfor %}</option>
+        </datalist>
+        <input name="super" id="super" list="categorias_super" style="display: none" />
+        <datalist id="categorias_super">
+          {% for categoria in super %}
+          <option value="{{ categoria[0] }}">{% endfor %}</option>
+        </datalist>
+        <label>Super categoria?</label>
+        <input name="isSuper" type="checkbox" id="checkbox" onclick="showBox(this)" value="1"/>
+        <input type="submit" value="Apagar" />
+      </form>
+    </div>
+  </body>
+</html>

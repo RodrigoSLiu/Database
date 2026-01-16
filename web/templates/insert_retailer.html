@@ -1,0 +1,46 @@
+<html>
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script type="text/javascript">
+    $(document).on("click", ".addService", function () {
+      var html =
+        '<div>\
+          <input type="text" name="myInput" />\
+          <button type="button" class="addService">Add More</button>\
+        </div>';
+      $(this).parent().append(html);
+    });
+  </script>
+  <body style="padding: 20px">
+    <div>
+      <h1>Nome do novo retailer</h1>
+      <form action="insert/execute" method="post">
+        <label>Nome</label>
+        <input type="text" name="nome" required="required" />
+        <label>TIN</label>
+        <input type="text" name="tin" required="required" />
+        <label>Categoria</label>
+        <input name="categoria" list="categoria" required="required" />
+        <datalist id="categoria">
+          {% for categoria in categoria %}
+          <option value="{{ categoria[0] }}">{% endfor %}</option>
+        </datalist>
+        <label>IVM</label>
+        <input name="ivm" list="ivm" required="required" />
+        <datalist id="ivm">
+          {% for ivm in ivm %}
+          <option value="{{ ivm[0] }}, {{ ivm[1] }}">{% endfor %}</option>
+        </datalist>
+
+        <div id="contain" style="padding-top: 20px">
+          Produtos a adicionar <br/>
+          <div>
+            <input type="text" name="+value+" [] />
+            <button type="button" class="addService">Add More</button>
+          </div>
+        </div>
+
+        <input type="submit" value="Inserir" />
+      </form>
+    </div>
+  </body>
+</html>

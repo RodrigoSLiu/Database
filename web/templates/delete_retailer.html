@@ -1,0 +1,19 @@
+<html>
+  <body style="padding: 20px">
+    <div>
+      <h1>Nome do retailer a apagar</h1>
+      <form action="delete/execute" method="post">
+        <label>Nome</label>
+        <input
+          name="retailer"
+          list="retailer"
+        />
+        <datalist id="retailer">
+          {% for retailer in retailer %}
+          <option value="{{ retailer[0],retailer[1] }}">{% endfor %}</option>
+        </datalist>
+        <input type="submit" value="Apagar" />
+      </form>
+    </div>
+  </body>
+</html>

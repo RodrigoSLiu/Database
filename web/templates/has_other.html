@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <title>Sub categorias</title>
+  <body style="padding: 20px">
+    <h1>Menu de sub categorias</h1>
+    <div>
+      <button onclick="window.location.href='menu'">Menu principal</button>
+      <button onclick="window.location.href='list_sub_categorias/list'">
+        Listar categoria
+      </button>
+      {% if cursor %}
+      <table border="2px">
+        <caption style="padding-top: 15px">
+          Tem outro
+        </caption>
+        <thead>
+          <tr>
+            <th>Super categoria</th>
+            <th>Categoria</th>
+          </tr>
+        </thead>
+        {% for categoria in cursor %}
+        <tr>
+          <td>{{ categoria[0] }}</td>
+          <td>{{ categoria[1] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>Erro: não foi possível obter dados da base de dados!</p>
+      {% endif %}
+    </div>
+  </body>
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</html>

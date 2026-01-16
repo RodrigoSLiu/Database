@@ -1,0 +1,22 @@
+<html>
+  <body style="padding: 20px">
+    <div>
+      <h1>Ligar simples a super</h1>
+      <form action="insert/execute" method="post">
+        <label>Nome do super</label>
+        <input name="super" id="super" list="categorias_super" />
+        <datalist id="categorias_super">
+          {% for categoria in simples %}
+          <option value="{{ categoria[0] }}">{% endfor %}</option>
+        </datalist>
+        <label>Nome do simples</label>
+        <input name="simples" id="simples" list="categorias_simples" />
+        <datalist id="categorias_simples">
+          {% for categoria in simples %}
+          <option value="{{ categoria[0] }}">{% endfor %}</option>
+        </datalist>
+        <input type="submit" value="Inserir" />
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <title>Retailers</title>
+  <body style="padding: 20px">
+    <h1>Menu de retailers</h1>
+    <div>
+      <button onclick="window.location.href='menu'">Menu principal</button>
+      <button onclick="window.location.href='retailers/insert'">
+        Inserir retailer
+      </button>
+      <button onclick="window.location.href='retailers/delete'">
+        Apagar retailer
+      </button>
+      {% if cursor %}
+      <table border="2px">
+        <caption style="padding-top: 15px">
+          Retailer
+        </caption>
+        <thead>
+          <tr>
+            <th>TIN</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+          </tr>
+        </thead>
+        {% for retailer in cursor %}
+        <tr>
+          <td>{{ retailer[0] }}</td>
+          <td>{{ retailer[1] }}</td>
+          <td>{{ retailer[2] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>Erro: não foi possível obter dados da base de dados!</p>
+      {% endif %}
+    </div>
+  </body>
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</html>
