@@ -30,6 +30,6 @@ The database is designed to manage structured data efficiently while ensuring:
 ---
 
 ## 🧩 Entity–Relationship (ER) Diagram
-![ER Diagram](Pasted%20Graphics.png)
+![ER Diagram](Pasted%20Graphic.png)
 
 ---
